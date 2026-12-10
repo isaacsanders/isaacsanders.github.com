@@ -4,13 +4,13 @@ import '../styles/site.css';
 interface Props {
   title: string;
   description?: string;
+  noindex?: boolean;
 }
 
-const { title, description = 'The personal site and writing of Isaac Sanders.' } = Astro.props;
+const { title, description = 'The personal site and writing of Isaac Sanders.', noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const nav = [
   { href: '/blog/', label: 'Writing' },
-  { href: '/archive/', label: 'Archive' },
   { href: '/projects/', label: 'Projects' },
   { href: '/contact/', label: 'Contact' },
 ];
@@ -25,6 +25,7 @@ const here = Astro.url.pathname;
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.ico" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:title" content={title} />
@@ -47,7 +48,7 @@ const here = Astro.url.pathname;
       <slot />
     </main>
     <footer class="site-footer wrap">
-      <p>© {new Date().getFullYear()} Isaac Sanders · <a href="/archive/">Archive</a> · <a href="/contact/">Contact</a></p>
+      <p>© {new Date().getFullYear()} Isaac Sanders · <a href="/contact/">Contact</a></p>
     </footer>
   </body>
 </html>

@@ -17,7 +17,7 @@ interface Props {
 const { title, date, author, description, tags = [], archived = false, newer, older } = Astro.props;
 ---
 
-<Base title={`${title} · Isaac Sanders`} description={description}>
+<Base title={`${title} · Isaac Sanders`} description={description} noindex={archived}>
   <article>
     <header class="post-header">
       <h1>{title}</h1>
@@ -29,7 +29,7 @@ const { title, date, author, description, tags = [], archived = false, newer, ol
     </header>
     {archived && (
       <p class="archive-note">
-        From the <a href="/archive/">archive</a>: I wrote this between 2011 and 2013, in
+        I wrote this between 2011 and 2013, in
         high school and college. It's kept as I wrote it.
       </p>
     )}

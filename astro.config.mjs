@@ -16,6 +16,11 @@ const archiveRedirects = Object.fromEntries(
 
 export default defineConfig({
   site: 'https://isaacbfsanders.com',
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      // The archive stays online but isn't advertised.
+      filter: (page) => !/\/(archive|craft)\//.test(new URL(page).pathname),
+    }),
+  ],
   redirects: archiveRedirects,
 });
